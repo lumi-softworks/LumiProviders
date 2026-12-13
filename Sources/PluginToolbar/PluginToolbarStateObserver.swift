@@ -1,8 +1,8 @@
 import Foundation
+import LayoutToolbar
 import LumiLoggingKit
 import os
 import ProviderPluginManaging
-import ProviderToolbar
 
 @MainActor
 final class PluginToolbarStateObserver: SuperLog {

@@ -1,8 +1,8 @@
 import KernelCore
+import LayoutToolbar
 import LumiLoggingKit
 import os
 import ProviderPluginManaging
-import ProviderToolbar
 
 /// Shared toolbar lifecycle plugin for macOS and iOS contributions.
 ///

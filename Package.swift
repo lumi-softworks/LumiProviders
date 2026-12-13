@@ -53,6 +53,7 @@ let package = Package(
         .package(url: "https://github.com/lumi-softworks/LumiUI.git", from: "1.11.1"),
         .package(url: "https://github.com/lumi-softworks/LumiKitLLM.git", from: "1.0.0"),
         .package(url: "https://github.com/lumi-softworks/LumiKitTestSupport.git", from: "1.0.0"),
+        .package(url: "https://github.com/lumi-softworks/LumiProvidersLayout.git", from: "1.0.1"),
     ],
     targets: [
         .target(
@@ -98,27 +99,17 @@ let package = Package(
         ),
         .target(
             name: "ProviderRootView",
-            dependencies: ["ProviderRailView"],
+            dependencies: [
+                .product(name: "LayoutRootView", package: "LumiProvidersLayout"),
+            ],
             path: "Sources/ProviderRootView"
-        ),
-        .testTarget(
-            name: "ProviderRootViewTests",
-            dependencies: ["ProviderRootView"],
-            path: "Tests/ProviderRootViewTests"
         ),
         .target(
             name: "ProviderContentView",
             dependencies: [
-                .product(name: "LumiLocalizationKit", package: "LumiLocalization"),
-                .product(name: "LumiUI", package: "LumiUI"),
+                .product(name: "LayoutContentView", package: "LumiProvidersLayout"),
             ],
-            path: "Sources/ProviderContentView",
-            resources: [.process("../../Resources/Localizable.xcstrings")]
-        ),
-        .testTarget(
-            name: "ProviderContentViewTests",
-            dependencies: ["ProviderContentView"],
-            path: "Tests/ProviderContentViewTests"
+            path: "Sources/ProviderContentView"
         ),
         .target(
             name: "ProviderDocsView",
@@ -131,24 +122,17 @@ let package = Package(
         ),
         .target(
             name: "ProviderMenuBar",
-            path: "Sources/ProviderMenuBar"
-        ),
-        .testTarget(
-            name: "ProviderMenuBarTests",
             dependencies: [
-                "ProviderMenuBar",
-                .product(name: "KernelCore", package: "LumiKernel"),
+                .product(name: "LayoutMenuBar", package: "LumiProvidersLayout"),
             ],
-            path: "Tests/ProviderMenuBarTests"
+            path: "Sources/ProviderMenuBar"
         ),
         .target(
             name: "ProviderMobileTabBar",
+            dependencies: [
+                .product(name: "LayoutMobileTabBar", package: "LumiProvidersLayout"),
+            ],
             path: "Sources/ProviderMobileTabBar"
-        ),
-        .testTarget(
-            name: "ProviderMobileTabBarTests",
-            dependencies: ["ProviderMobileTabBar"],
-            path: "Tests/ProviderMobileTabBarTests"
         ),
         .target(
             name: "MenuBarHostKit",
@@ -192,26 +176,16 @@ let package = Package(
         .target(
             name: "ProviderRailView",
             dependencies: [
-                .product(name: "LumiUI", package: "LumiUI"),
+                .product(name: "LayoutRailView", package: "LumiProvidersLayout"),
             ],
             path: "Sources/ProviderRailView"
-        ),
-        .testTarget(
-            name: "ProviderRailViewTests",
-            dependencies: ["ProviderRailView"],
-            path: "Tests/ProviderRailViewTests"
         ),
         .target(
             name: "ProviderStatusBar",
             dependencies: [
-                .product(name: "LumiUI", package: "LumiUI"),
+                .product(name: "LayoutStatusBar", package: "LumiProvidersLayout"),
             ],
             path: "Sources/ProviderStatusBar"
-        ),
-        .testTarget(
-            name: "ProviderStatusBarTests",
-            dependencies: ["ProviderStatusBar"],
-            path: "Tests/ProviderStatusBarTests"
         ),
         .target(
             name: "ProviderStorage",
@@ -243,12 +217,10 @@ let package = Package(
         ),
         .target(
             name: "ProviderToast",
+            dependencies: [
+                .product(name: "LayoutToast", package: "LumiProvidersLayout"),
+            ],
             path: "Sources/ProviderToast"
-        ),
-        .testTarget(
-            name: "ProviderToastTests",
-            dependencies: ["ProviderToast"],
-            path: "Tests/ProviderToastTests"
         ),
         .target(
             name: "ProviderTheme",
@@ -263,14 +235,9 @@ let package = Package(
         .target(
             name: "ProviderToolbar",
             dependencies: [
-                .product(name: "LumiUI", package: "LumiUI"),
+                .product(name: "LayoutToolbar", package: "LumiProvidersLayout"),
             ],
             path: "Sources/ProviderToolbar"
-        ),
-        .testTarget(
-            name: "ProviderToolbarTests",
-            dependencies: ["ProviderToolbar", "PluginToolbar"],
-            path: "Tests/ProviderToolbarTests"
         ),
         .target(
             name: "PluginToolbar",
@@ -278,7 +245,7 @@ let package = Package(
                 .product(name: "KernelCore", package: "LumiKernel"),
                 .product(name: "LumiLoggingKit", package: "LumiLogging"),
                 "ProviderPluginManaging",
-                "ProviderToolbar",
+                .product(name: "LayoutToolbar", package: "LumiProvidersLayout"),
             ],
             path: "Sources/PluginToolbar"
         ),
@@ -287,33 +254,24 @@ let package = Package(
             dependencies: [
                 "PluginToolbar",
                 "ProviderPluginManaging",
-                "ProviderToolbar",
+                .product(name: "LayoutToolbar", package: "LumiProvidersLayout"),
                 .product(name: "KernelCore", package: "LumiKernel"),
             ],
             path: "Tests/PluginToolbarTests"
         ),
         .target(
             name: "ProviderLogo",
+            dependencies: [
+                .product(name: "LayoutLogo", package: "LumiProvidersLayout"),
+            ],
             path: "Sources/ProviderLogo"
-        ),
-        .testTarget(
-            name: "ProviderLogoTests",
-            dependencies: ["ProviderLogo"],
-            path: "Tests/ProviderLogoTests"
         ),
         .target(
             name: "ProviderActivityBar",
             dependencies: [
-                .product(name: "LumiUI", package: "LumiUI"),
-                .product(name: "LumiLocalizationKit", package: "LumiLocalization"),
+                .product(name: "LayoutActivityBar", package: "LumiProvidersLayout"),
             ],
-            path: "Sources/ProviderActivityBar",
-            resources: [.process("../../Resources/Localizable.xcstrings")]
-        ),
-        .testTarget(
-            name: "ProviderActivityBarTests",
-            dependencies: ["ProviderActivityBar"],
-            path: "Tests/ProviderActivityBarTests"
+            path: "Sources/ProviderActivityBar"
         ),
         .target(
             name: "ProviderAppUpdate",
@@ -424,6 +382,7 @@ let package = Package(
             name: "ProviderConversationTests",
             dependencies: [
                 "ProviderConversation",
+                .product(name: "KitLLM", package: "LumiKitLLM"),
                 .product(name: "KitTestSupport", package: "LumiKitTestSupport"),
             ],
             path: "Tests/ProviderConversationTests"
@@ -441,17 +400,16 @@ let package = Package(
             dependencies: [
                 "ProviderChatSection",
                 "ProviderConversation",
+                .product(name: "LumiUI", package: "LumiUI"),
             ],
             path: "Tests/ProviderChatSectionTests"
         ),
         .target(
             name: "ProviderSlots",
+            dependencies: [
+                .product(name: "LayoutSlots", package: "LumiProvidersLayout"),
+            ],
             path: "Sources/ProviderSlots"
-        ),
-        .testTarget(
-            name: "ProviderSlotsTests",
-            dependencies: ["ProviderSlots"],
-            path: "Tests/ProviderSlotsTests"
         ),
     ]
 )

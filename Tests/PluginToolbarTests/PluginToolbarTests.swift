@@ -1,7 +1,7 @@
 import Foundation
 import KernelCore
+import LayoutToolbar
 import ProviderPluginManaging
-import ProviderToolbar
 import Testing
 @testable import PluginToolbar
 
