@@ -44,6 +44,7 @@ let package = Package(
         .library(name: "ProviderStore", targets: ["ProviderStore"]),
         .library(name: "ProviderConversation", targets: ["ProviderConversation"]),
         .library(name: "ProviderChatSection", targets: ["ProviderChatSection"]),
+        .library(name: "ProviderSlots", targets: ["ProviderSlots"]),
     ],
     dependencies: [
         .package(url: "https://github.com/lumi-softworks/LumiKernel.git", from: "1.1.0"),
@@ -442,6 +443,15 @@ let package = Package(
                 "ProviderConversation",
             ],
             path: "Tests/ProviderChatSectionTests"
+        ),
+        .target(
+            name: "ProviderSlots",
+            path: "Sources/ProviderSlots"
+        ),
+        .testTarget(
+            name: "ProviderSlotsTests",
+            dependencies: ["ProviderSlots"],
+            path: "Tests/ProviderSlotsTests"
         ),
     ]
 )
